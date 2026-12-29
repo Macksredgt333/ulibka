@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Стоматология Белая Линия — заботливая стоматологическая помощь для всей семьи.">
+  <title>Белая Линия — стоматология</title>
+  <style>
+    :root{--blue:#167d9a;--navy:#123b50;--mint:#eaf7f6;--ink:#19313d;--muted:#607783;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fbfdfd;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #e8f0f1}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--navy)}
+    .logo{width:39px;height:39px;border-radius:13px;background:var(--blue);color:white;display:grid;place-items:center;font-size:23px}
+    nav{display:flex;gap:26px;color:#4e6874;font-size:14px}nav a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 20px;background:var(--blue);color:white;font-weight:700;cursor:pointer;transition:.2s}
+    .btn:hover{background:#11677f;transform:translateY(-1px)}.btn.light{background:white;color:var(--blue)}
+    .hero{padding:76px 0 70px;background:linear-gradient(120deg,#effafa 0%,#f8fcff 60%,#e9f4fb 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px}
+    .eyebrow{display:inline-block;background:#d9f0ee;color:#176b78;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.04em;color:var(--navy);margin:18px 0}
+    .hero p{font-size:17px;color:var(--muted);max-width:510px;margin:0 0 27px}
+    .hero-art{min-height:370px;border-radius:34px;background:linear-gradient(145deg,#bfe7e7,#dceefa);display:grid;place-items:center;position:relative}
+    .tooth{font-size:190px;filter:drop-shadow(0 18px 16px #6aa9b544);transform:rotate(-8deg)}
+    .float{position:absolute;background:white;padding:13px 17px;border-radius:15px;box-shadow:0 12px 30px #1a52651a;font-size:13px;font-weight:700}
+    .float.one{left:18px;top:35px}.float.two{right:18px;bottom:35px}
+    section{padding:76px 0}.section-head{text-align:center;max-width:620px;margin:0 auto 36px}
+    h2{font-size:clamp(28px,3vw,39px);line-height:1.15;color:var(--navy);margin:0 0 12px;letter-spacing:-.03em}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid #e6eff0;border-radius:20px;padding:25px;box-shadow:0 8px 24px #18465b08}
+    .card-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:var(--mint);font-size:24px;margin-bottom:16px}
+    .card h3{margin:0 0 8px;color:var(--navy);font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .about{background:var(--mint)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about-visual{min-height:310px;border-radius:28px;background:linear-gradient(135deg,#d2eeee,#e6f3fb);display:grid;place-items:center;font-size:110px}
+    .ticks{padding:0;list-style:none;color:#46616d}.ticks li{margin:13px 0}.ticks li:before{content:"✓";color:var(--blue);font-weight:900;margin-right:10px}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.stars{color:#e6a52c;letter-spacing:2px}
+    .review p{color:#506a76;font-size:14px}.review strong{color:var(--navy)}
+    .contact{background:var(--navy);color:white}.contact h2{color:white}.contact .section-head p{color:#c3d6dc}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+    .contact-info p{color:#d2e1e5}.contact-info a{color:white;text-decoration:underline}
+    form{background:white;color:var(--ink);padding:27px;border-radius:20px;display:grid;gap:13px}
+    label{font-size:13px;font-weight:700;color:#47616c}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d7e3e6;border-radius:10px;font:inherit;color:var(--ink);background:#fbfdfd}
+    input:focus,select:focus,textarea:focus{outline:2px solid #9ed5df;border-color:var(--blue)}
+    form .btn{width:100%;margin-top:5px}.note{font-size:11px;color:#748993;margin:0}
+    footer{background:#0d2f40;color:#b9cdd4;padding:22px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    #message{display:none;color:#176b78;font-size:13px;font-weight:700;margin:0}
+    @media(max-width:800px){nav{display:none}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding-top:48px}.hero-art{min-height:280px}.tooth{font-size:145px}.cards,.reviews{grid-template-columns:1fr 1fr}}
+    @media(max-width:540px){.cards,.reviews{grid-template-columns:1fr}.wrap{width:min(100% - 30px,1120px)}.nav{height:66px}.nav>.btn{padding:10px 12px;font-size:12px}.hero-art{min-height:240px}section{padding:58px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">✦</span> Белая Линия</a>
+    <nav><a href="#services">Услуги</a><a href="#about">О клинике</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn" href="#contacts">Записаться</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Стоматология с заботой</span>
+        <h1>Улыбайтесь<br>уверенно каждый день</h1>
+        <p>Современная стоматология, внимательные специалисты и понятный план лечения. Помогаем заботиться о здоровье улыбки без лишнего волнения.</p>
+        <a class="btn" href="#contacts">Записаться на консультацию</a>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация зуба"><span class="float one">♡ Забота о каждом</span><div class="tooth">🦷</div><span class="float two">Ваш комфорт важен</span></div>
+    </div>
+  </section>
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head"><h2>Наши услуги</h2><p>Подбираем подходящее решение после осмотра и консультации.</p></div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">✧</div><h3>Профилактика</h3><p>Осмотр, профессиональная гигиена и рекомендации по ежедневному уходу.</p></article>
+        <article class="card"><div class="card-icon">＋</div><h3>Лечение зубов</h3><p>Диагностика и лечение кариеса с вниманием к комфорту пациента.</p></article>
+        <article class="card"><div class="card-icon">☼</div><h3>Эстетика улыбки</h3><p>Консультации по эстетическим процедурам и уходу за улыбкой.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-visual">🪥</div>
+      <div><span class="eyebrow">О клинике</span><h2 style="margin-top:15px">В центре внимания — вы</h2><p style="color:#58717c">Мы стремимся сделать каждый визит понятным и спокойным: объясняем этапы лечения, отвечаем на вопросы и вместе с пациентом выбираем дальнейшие действия.</p>
+        <ul class="ticks"><li>Внимательное отношение</li><li>Понятные рекомендации</li><li>Индивидуальный план лечения</li></ul>
+      </div>
+    </div>
+  </section>
+  <section id="reviews">
+    <div class="wrap"><div class="section-head"><h2>Нам доверяют</h2><p>Примеры отзывов для демонстрационного макета сайта.</p></div>
+      <div class="reviews">
+        <article class="card review"><div class="stars">★★★★★</div><p>«Всё подробно объяснили, ответили на вопросы. Осталось приятное впечатление».</p><strong>Анна</strong></article>
+        <article class="card review"><div class="stars">★★★★★</div><p>«Понравилось внимательное отношение и аккуратная организация приёма».</p><strong>Илья</strong></article>
+        <article class="card review"><div class="stars">★★★★★</div><p>«Получил понятные рекомендации по уходу и дальнейшим шагам».</p><strong>Мария</strong></article>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contacts">
+    <div class="wrap"><div class="section-head"><h2>Запишитесь на консультацию</h2><p>Оставьте заявку — администратор свяжется с вами.</p></div>
+      <div class="contact-grid">
+        <div class="contact-info"><h3>Белая Линия</h3><p>📍 Адрес: укажите адрес вашей клиники</p><p>☎ Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a></p><p>✉ Почта: <a href="mailto:hello@example.com">hello@example.com</a></p><p>🕒 Пн–Сб: 09:00–20:00</p><p style="font-size:13px;color:#b9cdd4">Это демонстрационный сайт. Контакты и расписание нужно заменить на реальные.</p></div>
+        <form id="booking">
+          <div><label for="name">Ваше имя</label><input id="name" name="name" placeholder="Например, Алексей" required></div>
+          <div><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" required></div>
+          <div><label for="service">Что вас интересует?</label><select id="service" name="service"><option>Консультация</option><option>Профилактика</option><option>Лечение зубов</option><option>Эстетика улыбки</option></select></div>
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="note">Демо-форма: данные никуда не отправляются. Для реальной записи нужно подключить сервер или сервис заявок.</p>
+          <p id="message">Форма работает в режиме демонстрации. Подключите обработчик заявок для отправки данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Белая Линия. Демонстрационный макет.</span><span>Информация на сайте не заменяет консультацию стоматолога.</span></div></footer>
+<script>
+document.getElementById('booking').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('message').style.display='block';
+});
+</script>
+</body>
+</html>
